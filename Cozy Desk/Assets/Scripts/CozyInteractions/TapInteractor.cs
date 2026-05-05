@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace CozyInteractions
 {
@@ -47,6 +48,19 @@ namespace CozyInteractions
             if (interactionCamera == null)
             {
                 return;
+            }
+
+            if (EventSystem.current != null)
+            {
+                if (Input.touchCount > 0 && EventSystem.current.IsPointerOverGameObject(Input.GetTouch(0).fingerId))
+                {
+                    return;
+                }
+
+                if (Input.touchCount == 0 && EventSystem.current.IsPointerOverGameObject())
+                {
+                    return;
+                }
             }
 
             Ray ray = interactionCamera.ScreenPointToRay(screenPosition);
